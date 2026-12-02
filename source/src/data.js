@@ -4,7 +4,7 @@ export const me = {
   first: 'Anup',
   last: 'Rijal',
   email: 'hello@anuprijal.com', // ← change to your real email
-  photo: '/anup.jpg', // drop a photo at public/anup.jpg (portrait works best)
+  photo: 'anup.jpg', // replace public/anup.jpg to change the portrait
 }
 
 // Contact links. Replace the URLs with your own; delete any you don't use.
@@ -49,4 +49,21 @@ export const story = [
     title: 'Systems Analyst',
     text: 'Started September 2026. Still the same instinct: understand the problem before touching anything.',
   },
+]
+
+// Photo wall. Add more by dropping images in public/moments/ and adding a line here.
+export const moments = [
+  { src: 'moments/lake.jpg', caption: 'Cold lake, warm jacket' },
+  { src: 'moments/hills.jpg', caption: 'Green hills, blue sky' },
+  { src: 'moments/stripes.jpg', caption: 'Found the brightest wall in town' },
+  { src: 'moments/mist.jpg', caption: 'Morning mist rolling in' },
+]
+
+// "A little Nepali" flip cards
+export const phrases = [
+  { np: 'नमस्ते', rom: 'Namaste', en: 'Hello, and goodbye too. Hands together.' },
+  { np: 'धन्यवाद', rom: 'Dhanyabad', en: 'Thank you.' },
+  { np: 'मीठो छ', rom: 'Mitho chha', en: "It's delicious. Say it about anyone's cooking." },
+  { np: 'राम्रो', rom: 'Ramro', en: 'Good, nice, beautiful. Works for nearly everything.' },
+  { np: 'फेरि भेटौँला', rom: 'Pheri bhetaunla', en: "See you again. Nepali for 'catch you later'." },
 ]

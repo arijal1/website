@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { Reveal } from './Story'
 import { NepalFlag } from './Extras'
+import { useState } from 'react'
+import { phrases } from '../data'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -95,6 +97,34 @@ function BrowserMock() {
   )
 }
 
+function Phrase({ p, i }) {
+  const [flip, setFlip] = useState(false)
+  return (
+    <motion.button
+      className="phrase"
+      onClick={() => { if (window.matchMedia('(hover: none)').matches) setFlip((f) => !f) }}
+      onHoverStart={() => setFlip(true)}
+      onHoverEnd={() => setFlip(false)}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: i * 0.08, ease }}
+      aria-label={`${p.rom}: ${p.en}`}
+    >
+      <motion.div className="phrase-inner" animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 160, damping: 18 }}>
+        <div className="phrase-face">
+          <span className="phrase-np">{p.np}</span>
+          <span className="label">{p.rom}</span>
+        </div>
+        <div className="phrase-face phrase-back">
+          <span className="label">{p.rom}</span>
+          <span className="phrase-en">{p.en}</span>
+        </div>
+      </motion.div>
+    </motion.button>
+  )
+}
+
 export default function Nepal() {
   return (
     <section className="section nepal" id="nepal">
@@ -154,6 +184,16 @@ export default function Nepal() {
           </div>
           <BrowserMock />
         </motion.article>
+      </div>
+
+      <div className="phrasebook">
+        <Reveal>
+          <span className="label">A little Nepali</span>
+          <h3 className="phrasebook-head">Five words that'll get you far.</h3>
+        </Reveal>
+        <div className="phrases">
+          {phrases.map((p, i) => <Phrase key={p.rom} p={p} i={i} />)}
+        </div>
       </div>
     </section>
   )

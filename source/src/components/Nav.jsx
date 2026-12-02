@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { Scramble } from './Extras'
+import { openPalette } from './Palette'
 
 export default function Nav() {
   const { scrollY } = useScroll()
@@ -27,6 +28,9 @@ export default function Nav() {
         <a href="#leo"><Scramble text="Leo" /></a>
         <a href="#nepal"><Scramble text="Nepal" /></a>
         <a href="#contact"><Scramble text="Say hi" /></a>
+        <button className="k-chip" onClick={openPalette} aria-label="Open quick menu">
+          <kbd>⌘K</kbd>
+        </button>
       </nav>
     </motion.header>
   )

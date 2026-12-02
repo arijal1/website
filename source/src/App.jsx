@@ -10,6 +10,8 @@ import Nepal from './components/Nepal'
 import Contact from './components/Contact'
 import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
 import { ConfettiLayer, Journey, PrayerWheel } from './components/Extras'
+import Moments from './components/Moments'
+import Palette from './components/Palette'
 
 export default function App() {
   const first = useFirstVisit()
@@ -24,6 +26,7 @@ export default function App() {
       <Cursor />
       <ConfettiLayer />
       <PrayerWheel />
+      <Palette />
       <Nav />
       <main>
         {ready ? <Hero /> : <div style={{ height: '100svh' }} />}
@@ -31,6 +34,7 @@ export default function App() {
         <Story />
         <Journey />
         <Loves />
+        <Moments />
         <Messi />
         <Nepal />
         <Contact />
