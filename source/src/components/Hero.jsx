@@ -120,8 +120,8 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 1.1, ease }}
       >
-        I'm <strong>from Nepal</strong> and live in <strong>Sydney</strong>. Most weekends I'm on a trail,
-        watching Messi, staying up for Nepal's cricket team, or cooking something that takes far too long.
+        I'm <strong>from Nepal</strong> and live in <strong>Sydney</strong>. Most weekends I'm on a trail, staying up for Nepal's cricket
+        team, or cooking something that takes far too long.
       </motion.p>
       </div>
 
