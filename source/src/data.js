@@ -4,7 +4,7 @@ export const me = {
   first: 'Anup',
   last: 'Rijal',
   email: 'hello@anuprijal.com', // ← change to your real email
-  photo: 'anup.jpg', // replace public/anup.jpg to change the portrait
+  photo: 'anup-hike.jpg', // replace public/anup-hike.jpg to change the portrait
 }
 
 // Contact links. Replace the URLs with your own; delete any you don't use.
