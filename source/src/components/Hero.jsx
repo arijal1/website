@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { me } from '../data'
 import { Clocks, PrayerFlags, phaseLine, phaseOf, sydneyHour } from './Life'
+import { useTheme } from './Theme'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -69,10 +70,13 @@ export default function Hero() {
   const mid = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
   const sunY = useTransform(scrollYProgress, [0, 1], ['0%', '60%'])
   const nameY = useTransform(scrollYProgress, [0, 1], ['0%', '-30%'])
-  const [phase] = useState(() => {
+  const [timePhase] = useState(() => {
     const q = new URLSearchParams(window.location.search).get('phase')
     return ['dawn', 'day', 'dusk', 'night'].includes(q) ? q : phaseOf(sydneyHour())
   })
+  const theme = useTheme()
+  const phase = theme === 'dark' ? 'night' : timePhase === 'night' ? 'dawn' : timePhase
+  const realNight = phaseOf(sydneyHour()) === 'night'
 
   return (
     <section className={`hero phase-${phase}`} id="top" ref={ref}>
@@ -99,7 +103,7 @@ export default function Hero() {
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
           <Clocks />
-          <p className="label phase-line">{phaseLine[phase]}</p>
+          <p className="label phase-line">{realNight && theme === 'light' ? 'Night in Sydney, but you picked day' : !realNight && theme === 'dark' ? 'Night mode, your call' : phaseLine[phase]}</p>
         </motion.div>
         <Stamp />
       </div>

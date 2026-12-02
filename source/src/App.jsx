@@ -12,6 +12,7 @@ import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
 import { ConfettiLayer, Journey, PrayerWheel } from './components/Extras'
 import Moments from './components/Moments'
 import Palette from './components/Palette'
+import { Manifesto } from './components/Theme'
 
 export default function App() {
   const first = useFirstVisit()
@@ -21,6 +22,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>{!ready && <Preloader key="pre" onDone={done} />}</AnimatePresence>
+      <a className="skip" href="#story">Skip to content</a>
       <div className="grain" aria-hidden />
       <ScrollBar />
       <Cursor />
@@ -31,6 +33,7 @@ export default function App() {
       <main>
         {ready ? <Hero /> : <div style={{ height: '100svh' }} />}
         <Marquee />
+        <Manifesto />
         <Story />
         <Journey />
         <Loves />

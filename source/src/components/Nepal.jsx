@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Reveal } from './Story'
 import { NepalFlag } from './Extras'
+import { spotlight } from './Theme'
 import { useState } from 'react'
 import { phrases } from '../data'
 
@@ -140,7 +141,7 @@ export default function Nepal() {
       </Reveal>
 
       <div className="nepal-grid">
-        <motion.article className="ncard ncard-cricket"
+        <motion.article onMouseMove={spotlight} className="spot ncard ncard-cricket"
           initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, ease }}>
           <span className="label">Cricket</span>
@@ -152,7 +153,7 @@ export default function Nepal() {
           <div className="ncard-art"><Wicket /></div>
         </motion.article>
 
-        <motion.article className="ncard ncard-dev"
+        <motion.article onMouseMove={spotlight} className="spot ncard ncard-dev"
           initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, delay: 0.12, ease }}>
           <span className="label">Sport back home</span>
@@ -164,7 +165,7 @@ export default function Nepal() {
           <Growth />
         </motion.article>
 
-        <motion.article className="ncard ncard-hideout"
+        <motion.article onMouseMove={spotlight} className="spot ncard ncard-hideout"
           initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, ease }}>
           <div className="hideout-copy">

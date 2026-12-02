@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { Scramble } from './Extras'
 import { openPalette } from './Palette'
+import { ThemeToggle } from './Theme'
 
 export default function Nav() {
   const { scrollY } = useScroll()
@@ -28,6 +29,7 @@ export default function Nav() {
         <a href="#leo"><Scramble text="Leo" /></a>
         <a href="#nepal"><Scramble text="Nepal" /></a>
         <a href="#contact"><Scramble text="Say hi" /></a>
+        <ThemeToggle />
         <button className="k-chip" onClick={openPalette} aria-label="Open quick menu">
           <kbd>⌘K</kbd>
         </button>

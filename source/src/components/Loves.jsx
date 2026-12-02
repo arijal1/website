@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion'
 import { Reveal } from './Story'
+import { spotlight } from './Theme'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -19,7 +20,8 @@ export function Count({ to, suffix = '', plain = false }) {
 function Card({ className, children, i }) {
   return (
     <motion.article
-      className={`card ${className}`}
+      className={`card spot ${className}`}
+      onMouseMove={spotlight}
       initial={{ opacity: 0, y: 70, rotate: i % 2 ? 2 : -2 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
       viewport={{ once: true, margin: '-60px' }}
