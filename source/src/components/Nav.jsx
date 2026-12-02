@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { Scramble } from './Extras'
 
 export default function Nav() {
   const { scrollY } = useScroll()
@@ -21,11 +22,11 @@ export default function Nav() {
         AR<span>.</span>
       </a>
       <nav className="nav-links label">
-        <a href="#story">Story</a>
-        <a href="#loves">Loves</a>
-        <a href="#leo">Leo</a>
-        <a href="#nepal">Nepal</a>
-        <a href="#contact">Say hi</a>
+        <a href="#story"><Scramble text="Story" /></a>
+        <a href="#loves"><Scramble text="Loves" /></a>
+        <a href="#leo"><Scramble text="Leo" /></a>
+        <a href="#nepal"><Scramble text="Nepal" /></a>
+        <a href="#contact"><Scramble text="Say hi" /></a>
       </nav>
     </motion.header>
   )

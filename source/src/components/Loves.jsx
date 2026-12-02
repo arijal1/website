@@ -30,10 +30,45 @@ function Card({ className, children, i }) {
   )
 }
 
+function Hiker({ pathRef, run }) {
+  const t = useMotionValue(0)
+  const x = useMotionValue(0)
+  const y = useMotionValue(150)
+  useEffect(() => {
+    if (!run) return
+    const c = animate(t, [0, 1], { duration: 9, ease: 'linear', repeat: Infinity, repeatDelay: 1.5, delay: 2.2 })
+    return () => c.stop()
+  }, [run, t])
+  useMotionValueEvent(t, 'change', (v) => {
+    const el = pathRef.current
+    if (!el) return
+    const pt = el.getPointAtLength(el.getTotalLength() * v)
+    x.set(pt.x); y.set(pt.y)
+  })
+  return (
+    <motion.g style={{ x, y }}>
+      <motion.g animate={run ? { y: [0, -2, 0] } : {}} transition={{ repeat: Infinity, duration: 0.45 }}>
+        <rect x="-9" y="-26" width="7" height="11" rx="2" fill="#c73e1d" />
+        <line x1="0" y1="-25" x2="0" y2="-11" stroke="#1b1a17" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="0" cy="-30" r="4.5" fill="#1b1a17" />
+        <line x1="4" y1="-22" x2="9" y2="-4" stroke="#1b1a17" strokeWidth="1.6" />
+        <motion.path
+          d="M0 -11 L-4 -1 M0 -11 L4 -1" stroke="#1b1a17" strokeWidth="3" strokeLinecap="round"
+          animate={run ? { d: ['M0 -11 L-4 -1 M0 -11 L4 -1', 'M0 -11 L3 -1 M0 -11 L-3 -1', 'M0 -11 L-4 -1 M0 -11 L4 -1'] } : {}}
+          transition={{ repeat: Infinity, duration: 0.45 }}
+        />
+      </motion.g>
+    </motion.g>
+  )
+}
+
 function HikeArt() {
+  const trailRef = useRef(null)
+  const wrap = useRef(null)
+  const seen = useInView(wrap, { once: true })
   const trail = 'M0 150 L60 138 L110 120 L150 128 L200 92 L250 100 L300 58 L340 70 L390 30 L430 46 L480 80 L540 64 L600 110 L660 96 L720 130'
   return (
-    <div className="card-art">
+    <div className="card-art" ref={wrap}>
       <svg viewBox="0 0 720 170" width="100%" style={{ overflow: 'visible' }}>
         <motion.path
           d={`${trail} L720 170 L0 170 Z`}
@@ -43,6 +78,7 @@ function HikeArt() {
           viewport={{ once: true }}
           transition={{ delay: 1.2, duration: 0.8 }}
         />
+        <path ref={trailRef} d={trail} fill="none" stroke="none" />
         <motion.path
           d={trail} fill="none" stroke="#23453a" strokeWidth="3" strokeLinejoin="round"
           initial={{ pathLength: 0 }}
@@ -64,6 +100,7 @@ function HikeArt() {
             transition={{ repeat: Infinity, duration: 2.4 }}
           />
         </motion.g>
+        <Hiker pathRef={trailRef} run={seen} />
       </svg>
       <div className="label" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '.5rem', color: '#5b554b' }}>
         <span>trailhead</span>
@@ -143,31 +180,55 @@ function Ball() {
   )
 }
 
+const DISHES = ['Dal bhat', 'Momo', 'Chicken curry', 'Sel roti', 'Aloo tama', 'Chowmein']
+
 function Pot() {
+  const [i, setI] = useState(0)
+  const [puff, setPuff] = useState(0)
+  const stir = () => { setI((n) => (n + 1) % DISHES.length); setPuff((n) => n + 1) }
   return (
-    <div className="card-art" style={{ display: 'grid', placeItems: 'center' }}>
-      <svg viewBox="0 0 220 170" width="230">
-        {[60, 110, 160].map((sx, i) => (
-          <motion.path
-            key={sx}
-            d={`M${sx} 70 C${sx - 14} 55 ${sx + 14} 40 ${sx} 22 C${sx - 12} 10 ${sx + 8} 0 ${sx} -8`}
-            fill="none" stroke="#1b1a17" strokeWidth="3" strokeLinecap="round"
-            animate={{ y: [8, -10], opacity: [0, 0.8, 0] }}
-            transition={{ repeat: Infinity, duration: 2.4, delay: i * 0.7, ease: 'easeOut' }}
-          />
-        ))}
-        <motion.g
-          animate={{ rotate: [0, -1.5, 1.5, 0] }}
-          transition={{ repeat: Infinity, duration: 3 }}
-          style={{ originX: '110px', originY: '130px' }}
-        >
-          <rect x="22" y="78" width="176" height="14" rx="7" fill="#1b1a17" />
-          <path d="M34 92 H186 V130 Q186 160 156 160 H64 Q34 160 34 130 Z" fill="#c73e1d" stroke="#1b1a17" strokeWidth="3" />
-          <rect x="4" y="100" width="30" height="10" rx="5" fill="#1b1a17" />
-          <rect x="186" y="100" width="30" height="10" rx="5" fill="#1b1a17" />
-          <circle cx="110" cy="72" r="7" fill="#1b1a17" />
-        </motion.g>
-      </svg>
+    <div className="card-art pot-art">
+      <div className="on-stove">
+        <span className="label">On the stove</span>
+        <AnimatePresence mode="wait">
+          <motion.b
+            key={i}
+            initial={{ y: 18, opacity: 0, rotate: -4 }}
+            animate={{ y: 0, opacity: 1, rotate: 0 }}
+            exit={{ y: -18, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+          >
+            {DISHES[i]}
+          </motion.b>
+        </AnimatePresence>
+      </div>
+      <motion.button className="pot-btn" onClick={stir} whileTap={{ scale: 0.92, rotate: -4 }} aria-label="Cook something else">
+        <svg viewBox="0 0 220 170" width="210">
+          {[60, 110, 160].map((sx, k) => (
+            <motion.path
+              key={`${sx}-${puff}`}
+              d={`M${sx} 70 C${sx - 14} 55 ${sx + 14} 40 ${sx} 22 C${sx - 12} 10 ${sx + 8} 0 ${sx} -8`}
+              fill="none" stroke="#1b1a17" strokeWidth="3" strokeLinecap="round"
+              animate={{ y: [8, -10], opacity: [0, 0.8, 0] }}
+              transition={{ repeat: Infinity, duration: puff ? 1.2 : 2.4, delay: k * 0.4, ease: 'easeOut' }}
+            />
+          ))}
+          <motion.g
+            animate={{ rotate: [0, -1.5, 1.5, 0] }}
+            transition={{ repeat: Infinity, duration: 3 }}
+            style={{ originX: '110px', originY: '130px' }}
+          >
+            <motion.g key={puff} initial={{ y: puff ? -14 : 0, rotate: puff ? -8 : 0 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 9 }} style={{ originX: '110px', originY: '85px' }}>
+              <rect x="22" y="78" width="176" height="14" rx="7" fill="#1b1a17" />
+              <circle cx="110" cy="72" r="7" fill="#1b1a17" />
+            </motion.g>
+            <path d="M34 92 H186 V130 Q186 160 156 160 H64 Q34 160 34 130 Z" fill="#c73e1d" stroke="#1b1a17" strokeWidth="3" />
+            <rect x="4" y="100" width="30" height="10" rx="5" fill="#1b1a17" />
+            <rect x="186" y="100" width="30" height="10" rx="5" fill="#1b1a17" />
+          </motion.g>
+        </svg>
+      </motion.button>
+      <span className="hint" style={{ textAlign: 'right' }}>tap the pot to cook something else</span>
     </div>
   )
 }

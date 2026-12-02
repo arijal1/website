@@ -408,3 +408,55 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .dot-live { animation: none; }
 }
+
+/* ================= EXTRAS ================= */
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
+.confetti-layer i { position: fixed; border-radius: 2px; }
+.toast {
+  position: fixed; left: 50%; bottom: 12vh; translate: -50% 0;
+  background: #74acdf; color: var(--ink); border: 2px solid var(--ink);
+  font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 2rem;
+  padding: .5rem 1.4rem; border-radius: 999px; box-shadow: 4px 4px 0 var(--ink);
+}
+
+.wheel {
+  position: fixed; right: clamp(.8rem, 2.5vw, 1.8rem); bottom: clamp(.8rem, 2.5vw, 1.8rem); z-index: 70;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 18px;
+  padding: 4px 6px 2px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+}
+.wheel svg { display: block; overflow: visible; }
+
+.journey { padding: clamp(3rem, 8vw, 6rem) var(--pad); background: var(--paper-2); position: relative; overflow: hidden;
+  background-image: radial-gradient(rgba(27,26,23,.13) 1.2px, transparent 1.3px); background-size: 22px 22px; }
+.journey-head { position: relative; z-index: 1; max-width: 30rem; }
+.journey-head .label { color: var(--vermilion); }
+.journey-km { font-family: var(--serif); font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: .9; margin: .6rem 0 .4rem; letter-spacing: -.04em; }
+.journey-km b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.journey-sub { margin: 0; color: var(--ink-soft); }
+.journey-map { width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; }
+.map-label { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; fill: var(--ink); }
+
+.nepal { position: relative; overflow: hidden; }
+.np-flag { position: absolute; right: var(--pad); top: clamp(4rem, 9vw, 7rem); width: clamp(70px, 9vw, 120px); }
+
+.jersey-wrap { display: grid; justify-items: center; gap: .6rem; }
+.jersey { cursor: pointer; }
+.jersey-hint { opacity: .7; }
+
+.greet { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.35rem; color: var(--saffron); }
+
+.pot-art { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .5rem 1rem; }
+.pot-art .hint { grid-column: 1 / -1; }
+.on-stove { display: grid; gap: .3rem; align-self: center; }
+.on-stove b { font-family: var(--serif); font-weight: 600; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.2rem); display: block; }
+.pot-btn { background: none; border: 0; padding: 0; cursor: pointer; }
+.card-cook .hint { opacity: .7; }
+
+@media (max-width: 600px) {
+  .journey-map { margin-top: 1rem; }
+  .map-label { font-size: 40px; }
+  .wheel svg { width: 40px; height: 52px; }
+  .np-flag { top: 3.5rem; width: 64px; }
+  .pot-art { grid-template-columns: 1fr; justify-items: start; }
+  .pot-btn { justify-self: center; }
+}

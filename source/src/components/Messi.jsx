@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Reveal } from './Story'
 import { Count } from './Loves'
+import { burst } from './Extras'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -9,6 +10,10 @@ function Jersey() {
   return (
     <motion.div
       className="jersey"
+      onClick={(e) => burst(e.clientX, e.clientY)}
+      role="button"
+      aria-label="Celebrate"
+      title="Tap for a celebration"
       initial={{ y: 80, rotate: 8, opacity: 0 }}
       whileInView={{ y: 0, rotate: -4, opacity: 1 }}
       whileHover={{ rotate: 2, scale: 1.04 }}
@@ -105,7 +110,10 @@ export default function Messi() {
             <Reveal delay={0.4}><div className="stat"><b>∞</b><small>Times I've said "he's the best ever"</small></div></Reveal>
           </div>
         </div>
-        <Jersey />
+        <div className="jersey-wrap">
+          <Jersey />
+          <span className="jersey-hint label">tap the shirt</span>
+        </div>
       </div>
       <Dribble />
     </section>

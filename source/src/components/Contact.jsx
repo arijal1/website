@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { links } from '../data'
 import { Reveal } from './Story'
+import { greeting } from './Extras'
 
 export default function Contact() {
   return (
@@ -26,6 +27,8 @@ export default function Contact() {
 
       <Reveal>
         <p className="contact-sub">
+          <b className="greet">{greeting()}</b>
+          <br />
           A hiking route, a five-a-side spot, a Messi debate, a good café in Sydney or a question about Nepal.
           Pick whichever way suits you.
         </p>

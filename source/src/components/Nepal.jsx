@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Reveal } from './Story'
+import { NepalFlag } from './Extras'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -97,6 +98,7 @@ function BrowserMock() {
 export default function Nepal() {
   return (
     <section className="section nepal" id="nepal">
+      <NepalFlag />
       <Reveal>
         <span className="label">04 — Home team</span>
         <h2 className="section-head">

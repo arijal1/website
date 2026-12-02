@@ -9,6 +9,7 @@ import Messi from './components/Messi'
 import Nepal from './components/Nepal'
 import Contact from './components/Contact'
 import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
+import { ConfettiLayer, Journey, PrayerWheel } from './components/Extras'
 
 export default function App() {
   const first = useFirstVisit()
@@ -21,11 +22,14 @@ export default function App() {
       <div className="grain" aria-hidden />
       <ScrollBar />
       <Cursor />
+      <ConfettiLayer />
+      <PrayerWheel />
       <Nav />
       <main>
         {ready ? <Hero /> : <div style={{ height: '100svh' }} />}
         <Marquee />
         <Story />
+        <Journey />
         <Loves />
         <Messi />
         <Nepal />
