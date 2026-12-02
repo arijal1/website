@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { me } from '../data'
 import { Clocks, PrayerFlags, phaseLine, phaseOf, sydneyHour } from './Life'
 import { useTheme } from './Theme'
+import { Ripples, singingBowl } from './Round6'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -36,8 +37,18 @@ function Word({ text, delay, dot }) {
 }
 
 function Stamp() {
+  const [n, setN] = useState(0)
+  const [spin, setSpin] = useState(0)
   return (
     <motion.div
+      role="button"
+      tabIndex={0}
+      aria-label="Ring the singing bowl"
+      title="Tap me"
+      onClick={() => { singingBowl(); setN((v) => v + 1); setSpin((v) => v + 1) }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); singingBowl(); setN((v) => v + 1); setSpin((v) => v + 1) } }}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.92 }}
       className="stamp"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -56,6 +67,7 @@ function Stamp() {
           <textPath href="#circ" textLength="232" lengthAdjust="spacing">PARBAT ✺ NEPAL ✺ SYDNEY ✺ SINCE DAY ONE ✺</textPath>
         </text>
       </motion.svg>
+      <Ripples n={n} />
       <div className="stamp-center">
         <svg viewBox="0 0 40 28" width="34"><path d="M2 26 L14 8 L20 16 L26 4 L38 26 Z" fill="#c73e1d" /><path d="M23 9 L26 4 L29 9 L26.5 8 Z" fill="#f3ecdf" /></svg>
       </div>

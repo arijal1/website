@@ -11,12 +11,15 @@ import Contact from './components/Contact'
 import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
 import { ConfettiLayer, PrayerWheel } from './components/Extras'
 import { Beginnings, Journey, Lantern } from './components/Roots'
+import { useSmoothScroll, useTabTitle } from './components/Round6'
 import Moments from './components/Moments'
 import Palette from './components/Palette'
 import { Manifesto } from './components/Theme'
 
 export default function App() {
   const first = useFirstVisit()
+  useSmoothScroll()
+  useTabTitle()
   const [ready, setReady] = useState(!first)
   const done = useCallback(() => setReady(true), [])
 

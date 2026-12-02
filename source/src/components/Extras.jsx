@@ -93,7 +93,7 @@ export function PrayerWheel() {
           className="wheel"
           aria-label="Back to top"
           title="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
           initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: 0 }}
           exit={{ scale: 0, rotate: 30 }}

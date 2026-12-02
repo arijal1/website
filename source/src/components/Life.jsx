@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring } from 'framer-motion'
+import { useWeather } from './Round6'
 
 /* ---------- time helpers ---------- */
 const fmt = (tz) =>
@@ -33,6 +34,7 @@ export function useNow(ms = 1000) {
 
 export function Clocks() {
   useNow(1000)
+  const w = useWeather()
   const blink = new Date().getSeconds() % 2 === 0
   const show = (t) => {
     const [h, m] = t.split(':')
@@ -44,9 +46,9 @@ export function Clocks() {
   }
   return (
     <div className="clocks label">
-      <span><i className="dot-live" /> Sydney {show(fmt('Australia/Sydney'))}</span>
+      <span><i className="dot-live" /> Sydney {show(fmt('Australia/Sydney'))}{w && <em className="wx"> · {w.syd}</em>}</span>
       <span className="clock-sep">/</span>
-      <span>Parbat {show(fmt('Asia/Kathmandu'))}</span>
+      <span>Parbat {show(fmt('Asia/Kathmandu'))}{w && <em className="wx"> · {w.pbt}</em>}</span>
     </div>
   )
 }

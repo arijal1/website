@@ -4,6 +4,7 @@ import { NepalFlag } from './Extras'
 import { spotlight } from './Theme'
 import { useState } from 'react'
 import { phrases } from '../data'
+import { Quiz } from './Round6'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -196,6 +197,7 @@ export default function Nepal() {
           {phrases.map((p, i) => <Phrase key={p.rom} p={p} i={i} />)}
         </div>
       </div>
+      <Reveal><Quiz /></Reveal>
     </section>
   )
 }

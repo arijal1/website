@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { links } from '../data'
 import { Reveal } from './Story'
 import { greeting } from './Extras'
+import { BUILT } from './Round6'
 
 export default function Contact() {
   return (
@@ -72,7 +73,7 @@ export default function Contact() {
 
       <footer className="footer label">
         <span>© {new Date().getFullYear()} Anup Rijal · Sydney</span>
-        <span>Made in Sydney, raised in Nepal</span>
+        <span>Made in Sydney, raised in Nepal{BUILT ? ` · Updated ${BUILT}` : ''}</span>
       </footer>
     </section>
   )

@@ -3,7 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { links, me } from '../data'
 import { burst } from './Extras'
 
-const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+const go = (id) => {
+  const el = document.getElementById(id)
+  if (!el) return
+  if (window.__lenis) window.__lenis.scrollTo(el, { offset: -10 })
+  else el.scrollIntoView({ behavior: 'smooth' })
+}
+const toTop = () => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))
 
 export function openPalette() {
   window.dispatchEvent(new Event('ar-palette'))
@@ -21,7 +27,7 @@ export default function Palette() {
       group: 'Elsewhere', label: `Open ${l.name}`, hint: l.handle, run: () => window.open(l.url, '_blank', 'noopener'),
     }))
     return [
-      { group: 'Go to', label: 'Top', hint: 'Namaste', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+      { group: 'Go to', label: 'Top', hint: 'Namaste', run: toTop },
       { group: 'Go to', label: 'My story', hint: 'Nepal to Sydney', run: () => go('story') },
       { group: 'Go to', label: 'Things I love', hint: 'Hikes, football, food', run: () => go('loves') },
       { group: 'Go to', label: 'Moments', hint: 'Photo wall', run: () => go('moments') },
