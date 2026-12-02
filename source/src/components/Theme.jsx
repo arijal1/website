@@ -50,7 +50,7 @@ export function ThemeToggle() {
           <rect width="24" height="24" fill="#fff" />
           <motion.circle r="7" fill="#000" initial={false} animate={{ cx: dark ? 17 : 30, cy: dark ? 7 : 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }} />
         </mask>
-        <motion.circle cx="12" cy="12" fill="currentColor" mask="url(#moon-cut)" initial={false} animate={{ r: dark ? 8 : 5 }} />
+        <motion.circle cx="12" cy="12" r={dark ? 8 : 5} fill="currentColor" mask="url(#moon-cut)" initial={false} animate={{ r: dark ? 8 : 5 }} />
         <motion.g
           stroke="currentColor" strokeWidth="2" strokeLinecap="round"
           initial={false}
@@ -69,7 +69,7 @@ export function ThemeToggle() {
 
 /* ---------- statement that lights up word by word as you scroll ---------- */
 function Word({ children, range, progress, accent }) {
-  const opacity = useTransform(progress, range, [0.14, 1])
+  const opacity = useTransform(progress, range, [0.2, 1])
   const y = useTransform(progress, range, [6, 0])
   return (
     <span className="mw">

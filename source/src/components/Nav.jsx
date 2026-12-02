@@ -30,7 +30,7 @@ export default function Nav() {
         <a href="#nepal"><Scramble text="Nepal" /></a>
         <a href="#contact"><Scramble text="Say hi" /></a>
         <ThemeToggle />
-        <button className="k-chip" onClick={openPalette} aria-label="Open quick menu">
+        <button className="k-chip" onClick={openPalette} aria-label="⌘K quick menu">
           <kbd>⌘K</kbd>
         </button>
       </nav>

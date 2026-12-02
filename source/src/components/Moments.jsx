@@ -49,7 +49,7 @@ export default function Moments() {
               whileDrag={{ scale: 1.08, rotate: 0, boxShadow: '0 40px 60px -20px rgba(27,26,23,.5)' }}
               transition={{ type: 'spring', stiffness: 110, damping: 14, delay: i * 0.12 }}
             >
-              <img src={m.src} alt={m.caption} draggable="false" loading="lazy" />
+              <img src={m.src} alt={m.caption} draggable="false" loading="lazy" decoding="async" width="560" height="700" />
               <figcaption>{m.caption}</figcaption>
             </motion.figure>
           )

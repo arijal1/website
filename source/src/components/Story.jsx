@@ -34,7 +34,7 @@ function Photo() {
         {failed ? (
           <div className="photo-fallback">A.</div>
         ) : (
-          <img src={me.photo} alt="Anup Rijal" onError={() => setFailed(true)} />
+          <img src="anup-hike-700.webp" srcSet="anup-hike-400.webp 400w, anup-hike-700.webp 680w" sizes="(max-width: 900px) 80vw, 340px" width="680" height="850" alt="Anup Rijal on a bush walk near Sydney" loading="lazy" decoding="async" onError={() => setFailed(true)} />
         )}
       </div>
       <span className="photo-caption">me, somewhere uphill</span>

@@ -682,7 +682,7 @@ html.lenis, html.lenis body { height: auto; }
 .places-sub { color: var(--ink-soft); margin-top: 1.2rem; }
 .places-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2rem; margin-top: 2.5rem; align-items: center; }
 .dotmap { width: 100%; height: auto; display: block; overflow: visible; }
-.dotmap .land { fill: var(--ink); opacity: .16; }
+.dotmap .land { stroke: var(--ink); opacity: .16; }
 .map-arc { stroke: var(--vermilion); }
 .pin { cursor: pointer; }
 .pin-pulse { fill: var(--vermilion); }

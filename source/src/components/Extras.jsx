@@ -168,7 +168,7 @@ export function Journey() {
         <motion.path ref={pathRef} d={d} fill="none" stroke="#c73e1d" strokeWidth="2.5" style={{ pathLength: p }} />
         <g>
           <motion.circle cx="110" cy="70" r="9" fill="#c73e1d"
-            animate={{ r: [9, 16, 9], opacity: [1, 0.35, 1] }} transition={{ repeat: Infinity, duration: 2.2 }} />
+            animate={{ scale: [1, 1.8, 1], opacity: [1, 0.35, 1] }} style={{ originX: '110px', originY: '70px' }} transition={{ repeat: Infinity, duration: 2.2 }} />
           <circle cx="110" cy="70" r="6" fill="#c73e1d" />
           <text x="110" y="40" textAnchor="middle" className="map-label">PARBAT</text>
         </g>

@@ -68,6 +68,7 @@ const LON0 = 62, LON1 = 158, LAT0 = 40, LAT1 = -44
 const W = 1000, HGT = (W * (LAT0 - LAT1)) / (LON1 - LON0)
 const px = (lon) => ((lon - LON0) / (LON1 - LON0)) * W
 const py = (lat) => ((LAT0 - lat) / (LAT0 - LAT1)) * HGT
+const LAND_PATH = LAND.map(([lon, lat]) => `M${px(lon).toFixed(1)} ${py(lat).toFixed(1)}h0`).join('')
 
 export function PlacesMap() {
   const regions = useMemo(() => {
@@ -92,9 +93,7 @@ export function PlacesMap() {
       <div className="places-grid">
         <div className="map-wrap">
           <svg viewBox={`0 0 ${W} ${HGT}`} className="dotmap" role="img" aria-label="Map of Asia and Australia with pins for Nepal and Sydney">
-            {LAND.map(([lon, lat], i) => (
-              <circle key={i} cx={px(lon)} cy={py(lat)} r="3.1" className="land" />
-            ))}
+            <path d={LAND_PATH} className="land" strokeWidth="6.2" strokeLinecap="round" fill="none" />
             {regions.filter((r) => r.name !== 'Nepal').map((r, i) => {
               const n = regions.find((x) => x.name === 'Nepal')
               if (!n) return null
@@ -109,7 +108,7 @@ export function PlacesMap() {
             {regions.map((r) => (
               <g key={r.name} className="pin" onClick={() => setSel(r.name)} role="button" tabIndex={0}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSel(r.name) }} aria-label={`Show ${r.name}`}>
-                <motion.circle cx={r.x} cy={r.y} r="14" className="pin-pulse" animate={{ r: [12, 30], opacity: [0.6, 0] }} transition={{ repeat: Infinity, duration: 2 }} />
+                <motion.circle cx={r.x} cy={r.y} r="14" className="pin-pulse" style={{ originX: `${r.x}px`, originY: `${r.y}px` }} animate={{ scale: [0.85, 2.1], opacity: [0.6, 0] }} transition={{ repeat: Infinity, duration: 2 }} />
                 <motion.circle cx={r.x} cy={r.y} r="11" animate={{ scale: sel === r.name ? 1.3 : 1 }} style={{ originX: `${r.x}px`, originY: `${r.y}px` }}
                   className={sel === r.name ? 'pin-dot on' : 'pin-dot'} />
                 <text
@@ -375,7 +374,7 @@ export function AskAnup() {
 
   return (
     <>
-      <motion.button className="ask-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Ask Anup"
+      <motion.button className="ask-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close chat" : "Ask me"}
         initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2, type: 'spring', stiffness: 260, damping: 16 }} whileHover={{ y: -3 }}>
         {open ? '×' : 'Ask me'}
       </motion.button>
@@ -385,7 +384,7 @@ export function AskAnup() {
             initial={{ opacity: 0, y: 30, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 300, damping: 26 }}>
             <div className="ask-head">
-              <img src={me.photo} alt="" />
+              <img src="anup-hike-400.webp" alt="" width="38" height="38" />
               <div><b>Ask Anup</b><span className="label">usually replies instantly</span></div>
             </div>
             <div className="ask-body" ref={body}>

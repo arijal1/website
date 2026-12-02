@@ -100,10 +100,10 @@ export function Preloader({ onDone }) {
   const [i, setI] = useState(0)
   useEffect(() => {
     if (i >= GREETINGS.length - 1) {
-      const t = setTimeout(onDone, 450)
+      const t = setTimeout(onDone, 250)
       return () => clearTimeout(t)
     }
-    const t = setTimeout(() => setI(i + 1), i === 0 ? 650 : 300)
+    const t = setTimeout(() => setI(i + 1), i === 0 ? 450 : 210)
     return () => clearTimeout(t)
   }, [i, onDone])
 

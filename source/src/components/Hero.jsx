@@ -43,7 +43,6 @@ function Stamp() {
     <motion.div
       role="button"
       tabIndex={0}
-      aria-label="Ring the singing bowl"
       title="Tap me"
       onClick={() => { singingBowl(); setN((v) => v + 1); setSpin((v) => v + 1) }}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); singingBowl(); setN((v) => v + 1); setSpin((v) => v + 1) } }}
@@ -57,6 +56,7 @@ function Stamp() {
       <motion.svg
         viewBox="0 0 100 100"
         animate={{ rotate: 360 }}
+        aria-hidden
         transition={{ repeat: Infinity, duration: 22, ease: 'linear' }}
       >
         <defs>
@@ -68,7 +68,8 @@ function Stamp() {
         </text>
       </motion.svg>
       <Ripples n={n} />
-      <div className="stamp-center">
+      <span className="sr-only">Ring the singing bowl</span>
+      <div className="stamp-center" aria-hidden>
         <svg viewBox="0 0 40 28" width="34"><path d="M2 26 L14 8 L20 16 L26 4 L38 26 Z" fill="#c73e1d" /><path d="M23 9 L26 4 L29 9 L26.5 8 Z" fill="#f3ecdf" /></svg>
       </div>
     </motion.div>
@@ -137,10 +138,10 @@ export default function Hero() {
       </motion.p>
       </div>
 
-      <div className="mountains" aria-hidden>
-        <motion.div className="sky" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.4 }} />
+      <div className="mountains">
+        <motion.div className="sky" aria-hidden initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.4 }} />
         {phase === 'night' && (
-          <div className="stars">
+          <div className="stars" aria-hidden>
             {Array.from({ length: 34 }).map((_, i) => (
               <motion.i
                 key={i}
@@ -152,7 +153,7 @@ export default function Hero() {
           </div>
         )}
         <PrayerFlags />
-        <motion.div style={{ y: sunY }} className="sun-wrap">
+        <motion.div style={{ y: sunY }} className="sun-wrap" aria-hidden>
           <motion.div
             className={phase === 'night' ? 'sun moon' : 'sun'}
             initial={{ y: '140%' }}
@@ -160,7 +161,7 @@ export default function Hero() {
             transition={{ duration: 1.8, delay: 0.6, ease }}
           />
         </motion.div>
-        <motion.svg viewBox="0 0 1440 340" preserveAspectRatio="none" style={{ y: back }}>
+        <motion.svg viewBox="0 0 1440 340" preserveAspectRatio="none" style={{ y: back }} aria-hidden>
           <motion.path
             d="M0 340 L0 210 L120 150 L210 190 L330 80 L420 150 L520 110 L640 190 L760 60 L860 140 L980 100 L1100 180 L1220 90 L1330 160 L1440 120 L1440 340 Z"
             fill="#c73e1d"
@@ -177,7 +178,7 @@ export default function Hero() {
             transition={{ pathLength: { duration: 2.2, delay: 1.4, ease: 'easeInOut' }, y: { duration: 1.4, delay: 0.5, ease } }}
           />
         </motion.svg>
-        <motion.svg viewBox="0 0 1440 340" preserveAspectRatio="none" style={{ y: mid }}>
+        <motion.svg viewBox="0 0 1440 340" preserveAspectRatio="none" style={{ y: mid }} aria-hidden>
           <motion.path
             d="M0 340 L0 270 L160 200 L300 250 L450 170 L600 240 L720 200 L880 260 L1040 190 L1200 250 L1320 210 L1440 240 L1440 340 Z"
             fill="#23453a"
@@ -186,7 +187,7 @@ export default function Hero() {
             transition={{ duration: 1.4, delay: 0.7, ease }}
           />
         </motion.svg>
-        <svg viewBox="0 0 1440 340" preserveAspectRatio="none">
+        <svg viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden>
           <motion.path
             d="M0 340 L0 300 C200 270 360 320 560 290 C760 260 900 310 1100 285 C1250 268 1350 290 1440 280 L1440 340 Z"
             fill="#1b1a17"
