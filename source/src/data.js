@@ -44,11 +44,23 @@ export const bucket = [
 // Places map pins. lon/lat in degrees.
 // Places map. Add a line for anywhere you've been; region groups the pins.
 export const places = [
-  { region: 'Nepal', name: 'Sankarpokhari, Kusma', lon: 83.7, lat: 28.2, note: 'Where I was born. No roads, no power, lots of sky.' },
+  { region: 'Nepal', name: 'Sankarpokhari, Kusma', lon: 83.7, lat: 28.2, note: 'Where I was born.' },
   { region: 'Nepal', name: 'Kusma', lon: 83.7, lat: 28.2, note: 'Moved here at five.' },
-  { region: 'Nepal', name: 'Chitwan', lon: 84.4, lat: 27.5, note: 'School years, and a much bigger world.' },
-  { region: 'Australia', name: 'Sydney', lon: 151.2, lat: -33.9, note: 'Home number two. Trails, football, coffee.' },
+  { region: 'Nepal', name: 'Chitwan', lon: 84.4, lat: 27.5, note: 'School years.' },
+  { region: 'India', name: 'India', lon: 78.5, lat: 22.5, note: '' },
+  { region: 'Malaysia', name: 'Malaysia', lon: 101.7, lat: 3.1, note: '' },
+  { region: 'Singapore', name: 'Singapore', lon: 103.8, lat: 1.35, note: '' },
+  { region: 'Australia', name: 'New South Wales', lon: 151.2, lat: -33.9, note: 'Home. Sydney.' },
+  { region: 'Australia', name: 'Victoria', lon: 144.96, lat: -37.8, note: '' },
+  { region: 'Australia', name: 'Queensland', lon: 153.0, lat: -27.5, note: '' },
+  { region: 'Australia', name: 'South Australia', lon: 138.6, lat: -34.9, note: '' },
+  { region: 'Australia', name: 'Western Australia', lon: 115.86, lat: -31.95, note: '' },
+  { region: 'Australia', name: 'Tasmania', lon: 147.3, lat: -42.9, note: '' },
+  { region: 'Australia', name: 'Australian Capital Territory', lon: 149.1, lat: -35.3, note: '' },
 ]
+
+// where each region's label sits relative to its pin
+export const labelSide = { Singapore: 'below', Malaysia: 'left', India: 'left' }
 
 export const marquee = ['Hikes', 'Messi', 'Nepal cricket', 'Cooking', 'Espresso', 'Football', 'Home']
 

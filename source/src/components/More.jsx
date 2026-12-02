@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { bucket, chatWebhook, me, places, playlist, supa, story } from '../data'
+import { bucket, chatWebhook, labelSide, me, places, playlist, supa, story } from '../data'
 import { LAND } from '../land'
 import { Reveal } from './Story'
 import { burst } from './Extras'
@@ -87,7 +87,7 @@ export function PlacesMap() {
       <Reveal>
         <span className="label">Places</span>
         <h2 className="section-head">Pins on <em>the map.</em></h2>
-        <p className="places-sub">Tap a pin. The list grows every time I go somewhere new.</p>
+        <p className="places-sub">{new Set(places.map((p) => p.region)).size} countries so far, and every Australian state and territory except the Northern Territory. Tap a pin.</p>
       </Reveal>
       <div className="places-grid">
         <div className="map-wrap">
@@ -95,20 +95,29 @@ export function PlacesMap() {
             {LAND.map(([lon, lat], i) => (
               <circle key={i} cx={px(lon)} cy={py(lat)} r="3.1" className="land" />
             ))}
-            {regions.length > 1 && (
-              <motion.path
-                d={`M${regions[0].x} ${regions[0].y} Q ${(regions[0].x + regions[1].x) / 2 + 120} ${(regions[0].y + regions[1].y) / 2 - 160} ${regions[1].x} ${regions[1].y}`}
+            {regions.filter((r) => r.name !== 'Nepal').map((r, i) => {
+              const n = regions.find((x) => x.name === 'Nepal')
+              if (!n) return null
+              return (
+              <motion.path key={r.name}
+                d={`M${n.x} ${n.y} Q ${(n.x + r.x) / 2 + 60} ${(n.y + r.y) / 2 - 90} ${r.x} ${r.y}`}
                 fill="none" className="map-arc" strokeWidth="2" strokeDasharray="4 8"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2, ease: 'easeInOut' }}
+                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, delay: i * 0.25, ease: 'easeInOut' }}
               />
-            )}
+              )
+            })}
             {regions.map((r) => (
               <g key={r.name} className="pin" onClick={() => setSel(r.name)} role="button" tabIndex={0}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSel(r.name) }} aria-label={`Show ${r.name}`}>
                 <motion.circle cx={r.x} cy={r.y} r="14" className="pin-pulse" animate={{ r: [12, 30], opacity: [0.6, 0] }} transition={{ repeat: Infinity, duration: 2 }} />
                 <motion.circle cx={r.x} cy={r.y} r="11" animate={{ scale: sel === r.name ? 1.3 : 1 }} style={{ originX: `${r.x}px`, originY: `${r.y}px` }}
                   className={sel === r.name ? 'pin-dot on' : 'pin-dot'} />
-                <text x={r.x + 20} y={r.y + 6} className="pin-label">{r.name.toUpperCase()}</text>
+                <text
+                  x={labelSide[r.name] === 'left' ? r.x - 20 : labelSide[r.name] === 'below' ? r.x : r.x + 20}
+                  y={labelSide[r.name] === 'below' ? r.y + 36 : r.y + 6}
+                  textAnchor={labelSide[r.name] === 'left' ? 'end' : labelSide[r.name] === 'below' ? 'middle' : 'start'}
+                  className="pin-label"
+                >{r.name.toUpperCase()}</text>
               </g>
             ))}
           </svg>
@@ -117,11 +126,11 @@ export function PlacesMap() {
           <AnimatePresence mode="wait">
             {cur && (
               <motion.div key={cur.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease }}>
-                <span className="label">{cur.list.length} {cur.list.length === 1 ? 'place' : 'places'}</span>
+                <span className="label">{cur.name === 'Australia' ? `${cur.list.length} of 8 states & territories` : cur.list.length > 1 ? `${cur.list.length} places` : 'Been there'}</span>
                 <h3>{cur.name}</h3>
                 <ul>
                   {cur.list.map((p) => (
-                    <li key={p.name + p.note}><b>{p.name}</b><span>{p.note}</span></li>
+                    <li key={p.name + p.note}><b>{p.name}</b>{p.note && <span>{p.note}</span>}</li>
                   ))}
                 </ul>
               </motion.div>

@@ -12,7 +12,7 @@ import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
 import { ConfettiLayer, PrayerWheel } from './components/Extras'
 import { Beginnings, Journey, Lantern } from './components/Roots'
 import { useSmoothScroll, useTabTitle } from './components/Round6'
-import { AskAnup, BucketList, Guestbook, MoreOfMe, PlacesMap } from './components/More'
+import { AskAnup, PlacesMap } from './components/More'
 import Moments from './components/Moments'
 import Palette from './components/Palette'
 import { Manifesto } from './components/Theme'
@@ -48,10 +48,7 @@ export default function App() {
         <Moments />
         <Messi />
         <Nepal />
-        <BucketList />
         <PlacesMap />
-        <Guestbook />
-        <MoreOfMe />
         <Contact />
       </main>
     </MotionConfig>
