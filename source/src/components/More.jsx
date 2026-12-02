@@ -328,7 +328,7 @@ const INTENTS = [
   { k: ['dad', 'father', 'family', 'gurkha'], a: () => "My dad served as a Gurkha in the Indian Army. He was our stepping stone." },
   { k: ['contact', 'email', 'reach', 'message', 'linkedin'], a: () => `Easiest is email: ${me.email}. Or sign the guestbook on the homepage.` },
   { k: ['work', 'job', 'career', 'do you do'], a: () => `I work in IT in Sydney. The story section has the path: ${story.slice(-1)[0]?.place || ''}.` },
-  { k: ['hello', 'hi', 'hey', 'namaste'], a: () => 'Namaste! Ask me where I grew up, about Messi, Nepal cricket, hikes or food.' },
+  { k: ['hello', 'hi', 'hey', 'namaste'], a: () => 'Namaste! Good to have you here.' },
 ]
 function answer(q) {
   const t = q.toLowerCase()
@@ -339,7 +339,7 @@ function answer(q) {
 
 export function AskAnup() {
   const [open, setOpen] = useState(false)
-  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Namaste! Ask me anything: where I grew up, Messi, Nepal cricket, hikes, food.' }])
+  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Namaste! What would you like to know?' }])
   const [q, setQ] = useState('')
   const [typing, setTyping] = useState(false)
   const body = useRef(null)
