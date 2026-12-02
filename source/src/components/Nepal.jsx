@@ -184,7 +184,12 @@ export default function Nepal() {
               Visit hideoutnepal.com <span aria-hidden>↗</span>
             </motion.a>
           </div>
-          <BrowserMock />
+          <motion.a href="https://hideoutnepal.com" target="_blank" rel="noreferrer" className="hideout-logo"
+            initial={{ opacity: 0, y: 40, rotate: 4 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }}
+            whileHover={{ scale: 1.04, rotate: -1.5 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+            <motion.img src="hideout-logo.webp" alt="Hideout Nepal logo" width="720" height="551" loading="lazy"
+              animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }} />
+          </motion.a>
         </motion.article>
       </div>
 
