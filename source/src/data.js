@@ -20,9 +20,14 @@ export const marquee = ['Hikes', 'Messi', 'Nepal cricket', 'Cooking', 'Espresso'
 
 export const story = [
   {
-    place: 'Nepal',
+    place: 'Sankarpokhari',
     title: 'Where it starts',
-    text: 'Grew up with the hills always somewhere in the background. Still the place I mean when I say home.',
+    text: 'Born in a small village in Kusma, Parbat. No roads, no electricity, and a two-hour walk to the nearest city.',
+  },
+  {
+    place: 'Kusma → Chitwan',
+    title: 'Growing up, moving on',
+    text: 'Moved to Kusma at five, then to Chitwan for better schooling. Each move made the world a bit bigger.',
   },
   {
     place: 'Sydney',

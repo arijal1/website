@@ -9,7 +9,8 @@ import Messi from './components/Messi'
 import Nepal from './components/Nepal'
 import Contact from './components/Contact'
 import { Cursor, Preloader, ScrollBar, useFirstVisit } from './components/Life'
-import { ConfettiLayer, Journey, PrayerWheel } from './components/Extras'
+import { ConfettiLayer, PrayerWheel } from './components/Extras'
+import { Beginnings, Journey, Lantern } from './components/Roots'
 import Moments from './components/Moments'
 import Palette from './components/Palette'
 import { Manifesto } from './components/Theme'
@@ -34,8 +35,10 @@ export default function App() {
         {ready ? <Hero /> : <div style={{ height: '100svh' }} />}
         <Marquee />
         <Manifesto />
+        <Lantern />
         <Story />
         <Journey />
+        <Beginnings />
         <Loves />
         <Moments />
         <Messi />

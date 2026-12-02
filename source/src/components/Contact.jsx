@@ -9,21 +9,19 @@ export default function Contact() {
       <Reveal>
         <span className="label" style={{ opacity: 0.6 }}>05 — Say hi</span>
       </Reveal>
-      <h2 className="section-head">
+      <motion.h2 className="section-head" initial="hide" whileInView="show" viewport={{ once: true }}>
         {['Say', 'namaste.'].map((w, i) => (
           <span key={w} style={{ display: 'block', overflow: 'hidden' }}>
             <motion.span
               style={{ display: 'inline-block', fontStyle: i ? 'italic' : 'normal', color: i ? '#e9a23b' : undefined }}
-              initial={{ y: '100%' }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
+              variants={{ hide: { y: '100%' }, show: { y: 0 } }}
               transition={{ duration: 1, delay: i * 0.12, ease: [0.65, 0, 0.15, 1] }}
             >
               {w}
             </motion.span>
           </span>
         ))}
-      </h2>
+      </motion.h2>
 
       <Reveal>
         <p className="contact-sub">
