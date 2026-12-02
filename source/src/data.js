@@ -3,17 +3,51 @@
 export const me = {
   first: 'Anup',
   last: 'Rijal',
-  email: 'hello@anuprijal.com', // ← change to your real email
+  email: 'rejalanop55@gmail.com',
   photo: 'anup-hike.jpg', // replace public/anup-hike.jpg to change the portrait
 }
 
-// Contact links. Replace the URLs with your own; delete any you don't use.
+// Contact links. Add Instagram / Facebook here when you want them on the site.
 export const links = [
   { name: 'Email', handle: me.email, url: `mailto:${me.email}` },
-  { name: 'Instagram', handle: '@anuprijal', url: 'https://instagram.com/anuprijal' },
-  { name: 'Facebook', handle: 'Anup Rijal', url: 'https://facebook.com/' },
-  { name: 'LinkedIn', handle: 'in/anuprijal', url: 'https://www.linkedin.com/in/' },
+  { name: 'LinkedIn', handle: 'in/anup-rijal', url: 'https://www.linkedin.com/in/anup-rijal-bb579a131' },
+  { name: 'GitHub', handle: '@arijal1', url: 'https://github.com/arijal1' },
   { name: 'Hideout Nepal', handle: 'hideoutnepal.com', url: 'https://hideoutnepal.com' },
+]
+
+// Guestbook + likes (Supabase). The publishable key is safe to ship in a browser.
+export const supa = {
+  url: 'https://sjeomddwywboxvjzmpvu.supabase.co',
+  key: 'sb_publishable_GqblOHFzUWBMEL0THmKKfQ_79rHvBvL',
+}
+
+// Paste a Spotify playlist link here to show it on the site, e.g.
+// 'https://open.spotify.com/playlist/xxxxxxxx'
+export const playlist = ''
+
+// Optional: an https webhook for an AI chatbot (e.g. n8n). Leave empty to use the built-in answers.
+export const chatWebhook = ''
+
+export const bucket = [
+  { text: 'Move to Sydney and make it home', done: true },
+  { text: 'Build something for Nepal (Hideout Nepal)', done: true },
+  { text: 'Put a website out there that actually feels like me', done: true },
+  { text: 'Watch Messi play live, just once', done: false },
+  { text: 'Watch Nepal play at a Cricket World Cup, in the stands', done: false },
+  { text: 'Trek to Everest Base Camp', done: false },
+  { text: 'Walk the Annapurna Circuit', done: false },
+  { text: 'Cook a full Nepali feast for twenty people', done: false },
+  { text: 'Pull a perfect espresso without thinking about it', done: false },
+  { text: 'See every Australian state and territory', done: false },
+]
+
+// Places map pins. lon/lat in degrees.
+// Places map. Add a line for anywhere you've been; region groups the pins.
+export const places = [
+  { region: 'Nepal', name: 'Sankarpokhari, Kusma', lon: 83.7, lat: 28.2, note: 'Where I was born. No roads, no power, lots of sky.' },
+  { region: 'Nepal', name: 'Kusma', lon: 83.7, lat: 28.2, note: 'Moved here at five.' },
+  { region: 'Nepal', name: 'Chitwan', lon: 84.4, lat: 27.5, note: 'School years, and a much bigger world.' },
+  { region: 'Australia', name: 'Sydney', lon: 151.2, lat: -33.9, note: 'Home number two. Trails, football, coffee.' },
 ]
 
 export const marquee = ['Hikes', 'Messi', 'Nepal cricket', 'Cooking', 'Espresso', 'Football', 'Home']
