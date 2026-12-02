@@ -46,7 +46,7 @@ export function Clocks() {
     <div className="clocks label">
       <span><i className="dot-live" /> Sydney {show(fmt('Australia/Sydney'))}</span>
       <span className="clock-sep">/</span>
-      <span>Kathmandu {show(fmt('Asia/Kathmandu'))}</span>
+      <span>Parbat {show(fmt('Asia/Kathmandu'))}</span>
     </div>
   )
 }

@@ -52,7 +52,7 @@ function Stamp() {
         </defs>
         <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeWidth="1" />
         <text fontFamily="JetBrains Mono, monospace" fontSize="8.6" fill="currentColor" textLength="232" lengthAdjust="spacing">
-          <textPath href="#circ" textLength="232" lengthAdjust="spacing">KATHMANDU ✺ SYDNEY ✺ SINCE DAY ONE ✺</textPath>
+          <textPath href="#circ" textLength="232" lengthAdjust="spacing">PARBAT ✺ NEPAL ✺ SYDNEY ✺ SINCE DAY ONE ✺</textPath>
         </text>
       </motion.svg>
       <div className="stamp-center">
