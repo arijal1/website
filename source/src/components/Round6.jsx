@@ -27,40 +27,6 @@ export function useSmoothScroll() {
   }, [])
 }
 
-/* ---------- live weather (open-meteo, no key) ---------- */
-const WMO = (c) => {
-  if (c === 0) return 'clear'
-  if (c <= 2) return 'partly cloudy'
-  if (c === 3) return 'cloudy'
-  if (c <= 48) return 'foggy'
-  if (c <= 67) return 'rain'
-  if (c <= 77) return 'snow'
-  if (c <= 82) return 'showers'
-  return 'storms'
-}
-
-export function useWeather() {
-  const [w, setW] = useState(null)
-  useEffect(() => {
-    let dead = false
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.87,28.22&longitude=151.21,83.68&current=temperature_2m,weather_code'
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => {
-        if (dead) return
-        const [syd, pbt] = Array.isArray(d) ? d : [d]
-        if (!syd?.current || !pbt?.current) return
-        setW({
-          syd: `${Math.round(syd.current.temperature_2m)}°, ${WMO(syd.current.weather_code)}`,
-          pbt: `${Math.round(pbt.current.temperature_2m)}°, ${WMO(pbt.current.weather_code)}`,
-        })
-      })
-      .catch(() => {})
-    return () => { dead = true }
-  }, [])
-  return w
-}
-
 /* ---------- singing bowl ---------- */
 let ctx
 export function singingBowl() {
