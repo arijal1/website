@@ -466,14 +466,15 @@ a { color: inherit; }
 /* moments */
 .moments { background: var(--paper); overflow: hidden; }
 .moments-sub { color: var(--ink-soft); margin-top: 1.2rem; }
-.table { position: relative; height: clamp(520px, 52vw, 640px); margin-top: 2.5rem; }
+.table { position: relative; height: clamp(460px, 40vw, 560px); margin-top: 2.5rem; }
 .moment {
   position: absolute; left: var(--l); top: var(--t); margin: 0;
   width: clamp(200px, 20vw, 270px); background: #fbf7ef; padding: 10px 10px 0;
   box-shadow: 0 22px 40px -22px rgba(27,26,23,.55); cursor: grab; touch-action: none;
 }
 .moment:active { cursor: grabbing; }
-.moment img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+.moment img { width: 100%; height: auto; display: block; pointer-events: none; user-select: none; }
+.moment.wide { width: clamp(260px, 27vw, 370px); }
 .moment figcaption { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-soft); padding: .7rem .2rem .9rem; text-align: center; }
 
 /* command palette */
@@ -514,7 +515,9 @@ a { color: inherit; }
 }
 @media (max-width: 700px) {
   .table { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .8rem; }
-  .moment { position: relative; left: auto; top: auto; width: 100%; padding: 7px 7px 0; }
+  .moment, .moment.wide { position: relative; left: auto; top: auto; width: 100%; padding: 7px 7px 0; }
+  .moment.wide { grid-column: 1 / -1; }
+  .moment:last-child:not(.wide) { grid-column: 1 / -1; width: 62%; justify-self: center; }
   .moment figcaption { font-size: .85rem; padding: .5rem .1rem .6rem; }
 }
 @media (max-width: 560px) {

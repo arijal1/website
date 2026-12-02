@@ -5,10 +5,10 @@ import { Reveal } from './Story'
 
 // where each polaroid lands on the "table" (desktop); phones get a simple stacked flow
 const SPOTS = [
-  { l: '4%', t: '14%', r: -7 },
-  { l: '27%', t: '2%', r: 4 },
-  { l: '52%', t: '16%', r: -3 },
-  { l: '75%', t: '4%', r: 6 },
+  { l: '3%', t: '10%', r: -6 },
+  { l: '24%', t: '2%', r: 4 },
+  { l: '46%', t: '20%', r: -3 },
+  { l: '77%', t: '6%', r: 5 },
 ]
 
 export default function Moments() {
@@ -34,7 +34,7 @@ export default function Moments() {
           return (
             <motion.figure
               key={m.src}
-              className="moment"
+              className={m.w > m.h ? 'moment wide' : 'moment'}
               style={{ '--l': s.l, '--t': s.t, zIndex: top === i ? 10 : i + 1 }}
               drag
               dragConstraints={table}
@@ -49,7 +49,7 @@ export default function Moments() {
               whileDrag={{ scale: 1.08, rotate: 0, boxShadow: '0 40px 60px -20px rgba(27,26,23,.5)' }}
               transition={{ type: 'spring', stiffness: 110, damping: 14, delay: i * 0.12 }}
             >
-              <img src={m.src} alt={m.caption} draggable="false" loading="lazy" decoding="async" width="560" height="700" />
+              <img src={m.src} alt={m.caption} draggable="false" loading="lazy" decoding="async" width={m.w} height={m.h} />
               <figcaption>{m.caption}</figcaption>
             </motion.figure>
           )

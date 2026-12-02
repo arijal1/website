@@ -104,10 +104,10 @@ export const story = [
 
 // Photo wall. Add more by dropping images in public/moments/ and adding a line here.
 export const moments = [
-  { src: 'moments/lake.webp', caption: 'Cold lake, warm jacket' },
-  { src: 'moments/hills.webp', caption: 'Green hills, blue sky' },
-  { src: 'moments/stripes.webp', caption: 'Found the brightest wall in town' },
-  { src: 'moments/mist.webp', caption: 'Morning mist rolling in' },
+  { src: 'moments/lake.webp', caption: 'Cold lake, warm jacket', w: 560, h: 700 },
+  { src: 'moments/stripes.webp', caption: 'Found the brightest wall in town', w: 525, h: 700 },
+  { src: 'moments/hills.webp', caption: 'Green hills, blue sky', w: 560, h: 420 },
+  { src: 'moments/mist.webp', caption: 'Morning mist rolling in', w: 525, h: 700 },
 ]
 
 // "A little Nepali" flip cards
