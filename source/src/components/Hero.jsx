@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { me } from '../data'
+import { Clocks, PrayerFlags, phaseLine, phaseOf, sydneyHour } from './Life'
 
 const ease = [0.65, 0, 0.15, 1]
 
@@ -13,6 +14,7 @@ function Word({ text, delay, dot }) {
           className="char"
           initial={{ y: '105%', rotate: 6 }}
           animate={{ y: 0, rotate: 0 }}
+          whileHover={{ y: '-12%', rotate: i % 2 ? 6 : -6, color: '#c73e1d', transition: { type: 'spring', stiffness: 500, damping: 10 } }}
           transition={{ duration: 1, ease, delay: delay + i * 0.05 }}
         >
           {c}
@@ -48,8 +50,8 @@ function Stamp() {
         <defs>
           <path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
         </defs>
-        <circle cx="50" cy="50" r="49" fill="none" stroke="#1b1a17" strokeWidth="1" />
-        <text fontFamily="JetBrains Mono, monospace" fontSize="8.6" fill="#1b1a17" textLength="232" lengthAdjust="spacing">
+        <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeWidth="1" />
+        <text fontFamily="JetBrains Mono, monospace" fontSize="8.6" fill="currentColor" textLength="232" lengthAdjust="spacing">
           <textPath href="#circ" textLength="232" lengthAdjust="spacing">KATHMANDU ✺ SYDNEY ✺ SINCE DAY ONE ✺</textPath>
         </text>
       </motion.svg>
@@ -67,9 +69,25 @@ export default function Hero() {
   const mid = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
   const sunY = useTransform(scrollYProgress, [0, 1], ['0%', '60%'])
   const nameY = useTransform(scrollYProgress, [0, 1], ['0%', '-30%'])
+  const [phase] = useState(() => {
+    const q = new URLSearchParams(window.location.search).get('phase')
+    return ['dawn', 'day', 'dusk', 'night'].includes(q) ? q : phaseOf(sydneyHour())
+  })
 
   return (
-    <section className="hero" id="top" ref={ref}>
+    <section className={`hero phase-${phase}`} id="top" ref={ref}>
+      {phase === 'night' && (
+        <div className="stars stars-top" aria-hidden>
+          {Array.from({ length: 40 }).map((_, i) => (
+            <motion.i
+              key={i}
+              style={{ left: `${(i * 41 + 7) % 100}%`, top: `${(i * 29 + 11) % 100}%` }}
+              animate={{ opacity: [0.15, 0.9, 0.15] }}
+              transition={{ repeat: Infinity, duration: 2.4 + (i % 5) * 0.7, delay: (i % 9) * 0.35 }}
+            />
+          ))}
+        </div>
+      )}
       <div className="hero-top">
         <motion.p
           className="label hero-namaste"
@@ -79,6 +97,10 @@ export default function Hero() {
         >
           <b>नमस्ते</b> &nbsp;— Hello, I'm
         </motion.p>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
+          <Clocks />
+          <p className="label phase-line">{phaseLine[phase]}</p>
+        </motion.div>
         <Stamp />
       </div>
 
@@ -100,9 +122,23 @@ export default function Hero() {
       </div>
 
       <div className="mountains" aria-hidden>
+        <motion.div className="sky" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.4 }} />
+        {phase === 'night' && (
+          <div className="stars">
+            {Array.from({ length: 34 }).map((_, i) => (
+              <motion.i
+                key={i}
+                style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 55}%` }}
+                animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
+                transition={{ repeat: Infinity, duration: 2 + (i % 5) * 0.6, delay: (i % 7) * 0.3 }}
+              />
+            ))}
+          </div>
+        )}
+        <PrayerFlags />
         <motion.div style={{ y: sunY }} className="sun-wrap">
           <motion.div
-            className="sun"
+            className={phase === 'night' ? 'sun moon' : 'sun'}
             initial={{ y: '140%' }}
             animate={{ y: 0 }}
             transition={{ duration: 1.8, delay: 0.6, ease }}

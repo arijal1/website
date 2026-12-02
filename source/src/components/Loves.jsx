@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion'
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion'
 import { Reveal } from './Story'
 
 const ease = [0.65, 0, 0.15, 1]
@@ -77,26 +77,69 @@ function HikeArt() {
 function Ball() {
   const pitch = useRef(null)
   const x = useMotionValue(0)
+  const y = useMotionValue(0)
   const rotate = useTransform(x, [-300, 300], [-360, 360])
+  const [goals, setGoals] = useState(0)
+  const [flash, setFlash] = useState(null)
+  const busy = useRef(false)
+
+  const check = () => {
+    const el = pitch.current
+    if (!el || busy.current) return
+    const maxX = el.clientWidth / 2 - 28
+    if (Math.abs(x.get()) > maxX - 6 && Math.abs(y.get()) < 38) {
+      busy.current = true
+      setGoals((g) => g + 1)
+      setFlash(x.get() < 0 ? 'left' : 'right')
+      setTimeout(() => {
+        animate(x, 0, { type: 'spring', stiffness: 120, damping: 14 })
+        animate(y, 0, { type: 'spring', stiffness: 120, damping: 14 })
+        setFlash(null)
+        busy.current = false
+      }, 1100)
+    }
+  }
+  useMotionValueEvent(x, 'change', check)
+
   return (
-    <div className="pitch" ref={pitch}>
-      <motion.div
-        className="ball"
-        drag
-        dragConstraints={pitch}
-        dragElastic={0.35}
-        dragTransition={{ bounceStiffness: 500, bounceDamping: 12, power: 0.4 }}
-        whileTap={{ scale: 0.9 }}
-        whileHover={{ scale: 1.08 }}
-        style={{ x, rotate }}
-      >
-        <svg viewBox="0 0 56 56" width="56" height="56">
-          <circle cx="28" cy="28" r="26" fill="#f3ecdf" stroke="#1b1a17" strokeWidth="2" />
-          <path d="M28 17 L37 23.5 L33.5 34 L22.5 34 L19 23.5 Z" fill="#1b1a17" />
-          <path d="M28 17 L28 3 M37 23.5 L50 19 M33.5 34 L41 46 M22.5 34 L15 46 M19 23.5 L6 19" stroke="#1b1a17" strokeWidth="2" />
-        </svg>
-      </motion.div>
-    </div>
+    <>
+      <div className="pitch" ref={pitch}>
+        <span className="goal goal-l" />
+        <span className="goal goal-r" />
+        <AnimatePresence>
+          {flash && (
+            <motion.span
+              className="goal-flash"
+              initial={{ scale: 0.2, rotate: -12, opacity: 0 }}
+              animate={{ scale: 1, rotate: -4, opacity: 1 }}
+              exit={{ scale: 1.6, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+            >
+              GOAL!
+            </motion.span>
+          )}
+        </AnimatePresence>
+        <motion.div
+          className="ball"
+          drag
+          dragConstraints={pitch}
+          dragElastic={0.35}
+          dragTransition={{ bounceStiffness: 500, bounceDamping: 12, power: 0.4 }}
+          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.08 }}
+          style={{ x, y, rotate }}
+        >
+          <svg viewBox="0 0 56 56" width="56" height="56">
+            <circle cx="28" cy="28" r="26" fill="#f3ecdf" stroke="#1b1a17" strokeWidth="2" />
+            <path d="M28 17 L37 23.5 L33.5 34 L22.5 34 L19 23.5 Z" fill="#1b1a17" />
+            <path d="M28 17 L28 3 M37 23.5 L50 19 M33.5 34 L41 46 M22.5 34 L15 46 M19 23.5 L6 19" stroke="#1b1a17" strokeWidth="2" />
+          </svg>
+        </motion.div>
+      </div>
+      <span className="hint">
+        {goals === 0 ? '↑ flick the ball into a net' : `Goals: ${goals}. ${goals >= 5 ? 'Messi would be proud.' : 'Go again.'}`}
+      </span>
+    </>
   )
 }
 
@@ -172,7 +215,6 @@ export default function Loves() {
           <h3>Ninety minutes, no phone.</h3>
           <p>Playing it, watching it, arguing about it. Messi, obviously. More on that below.</p>
           <Ball />
-          <span className="hint">↑ go on, kick it around</span>
         </Card>
 
         <Card className="card-cook" i={2}>
